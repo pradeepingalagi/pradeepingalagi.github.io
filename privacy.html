@@ -128,7 +128,7 @@
     </div>
 
     <div class="highlight-card">
-      <strong>Summary:</strong> <strong>SetuVani: AI Travel Guide</strong> is committed to protecting your privacy. We process translation inputs (audio, camera images, and text) ephemerally in real time to fulfill your translation requests, and when you choose to sign in with Google, we access only basic profile identifiers (<code>openid</code>, <code>email</code>, <code>profile</code>). We do <strong>not</strong> sell your personal data, share your recordings with advertisers, or access your Google Drive, Gmail, or Calendar.
+      <strong>Summary:</strong> <strong>SetuVani: AI Travel Guide</strong> is committed to protecting your privacy. Translation inputs (audio, camera scans, and text) and uploaded travel documents sent for AI extraction are processed ephemerally over encrypted HTTPS/TLS connections. Travel documents you save to the <strong>Documents Vault</strong> remain stored locally on your device with optional client-side <strong>AES-256-GCM PIN encryption</strong>. We do <strong>not</strong> sell your personal data, share your recordings or documents with advertisers, or access Gmail, Calendar, or Contacts.
     </div>
 
     <h2>1. Overview &amp; Scope</h2>
@@ -136,32 +136,49 @@
       This Privacy Policy explains how <strong>SetuVani: AI Travel Guide</strong> ("we", "us", or "our") collects, accesses, uses, stores, and deletes information when you use the SetuVani: AI Travel Guide web application, progressive web app (PWA), Android app, and iOS app (collectively, the "Service").
     </p>
 
-    <h2>2. Google Sign-In &amp; Account Data</h2>
+    <h2>2. Google Sign-In &amp; Optional Google Drive Import</h2>
     <p>
-      SetuVani: AI Travel Guide offers optional authentication via <strong>Google Sign-In</strong> (powered by Firebase Authentication). If you choose to sign in with your Google account, we request only non-sensitive basic identity scopes:
+      SetuVani: AI Travel Guide offers optional authentication via <strong>Google Sign-In</strong> (powered by Firebase Authentication). During standard sign-in, we request only basic identity scopes:
     </p>
     <ul>
       <li><strong><code>openid</code> &amp; <code>userinfo.profile</code>:</strong> Your basic public profile details (display name and profile avatar URL) used strictly to display your signed-in identity inside the app.</li>
       <li><strong><code>userinfo.email</code>:</strong> Your primary email address used strictly to identify your account, support account recovery, and verify account deletion requests.</li>
     </ul>
     <p>
-      We do <strong>not</strong> request any sensitive or restricted Google Workspace scopes (such as Google Drive, Gmail, Contacts, or Calendar), and we never transfer or sell your Google user data to third-party data brokers or ad networks.
+      <strong>Optional Google Drive Document Import (<code>https://www.googleapis.com/auth/drive.readonly</code>):</strong> Only if you explicitly tap <em>"Import from Google Drive"</em> inside the <strong>Documents Vault</strong>, we request separate, user-initiated read-only Google Drive permission solely to let you browse, select, and download your chosen travel files (such as PDFs or images of passports, visas, tickets, hotel bookings, or insurance) into your on-device Documents Vault.
     </p>
+    <ul>
+      <li>We never modify, overwrite, or delete files in your Google Drive, and we never scan your Drive in the background.</li>
+      <li>We do <strong>not</strong> request access to Gmail, Google Calendar, or Google Contacts.</li>
+      <li>We never sell or transfer your Google user data to third-party data brokers or ad networks, and our use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+    </ul>
 
-    <h2>3. Device Permissions &amp; Functional Data We Process</h2>
-    <p>To provide real-time travel translation and destination assistance, SetuVani: AI Travel Guide requests device permissions solely when you actively use those features:</p>
+    <h2>3. Device Permissions, Camera Scans &amp; Document Vault Uploads</h2>
+    <p>To provide real-time travel translation, scanning, and offline document storage, SetuVani: AI Travel Guide processes data solely when you actively use these features:</p>
     <ul>
       <li>
-        <strong>Microphone &amp; Audio Data:</strong> When you tap the microphone to translate spoken conversation or voice queries, audio is recorded temporarily and sent over encrypted HTTPS/TLS connections to our server and Gemini AI endpoints solely to transcribe and translate speech. Spoken audio recordings are processed ephemerally and are never stored permanently or sold.
+        <strong>Document Vault &amp; File Uploads (Passports, Visas, Tickets, Hotel Bookings, Insurance &amp; Receipts):</strong>
+        When you upload a PDF or image file—or import a file you select from Google Drive—the document and extracted travel details are saved <strong>locally on your own device</strong> (in browser/app local storage) for offline access, not in an external public database. You can optionally enable a <strong>Vault PIN</strong>, which encrypts your saved documents locally using client-side <strong>AES-256-GCM</strong> encryption (your PIN never leaves your device).
       </li>
       <li>
-        <strong>Camera &amp; Image Data:</strong> When you use Camera Translate or Bill/Receipt Checker to read signs, menus, or receipts, captured image frames are transmitted securely for optical character recognition (OCR) and translation. Images are discarded after processing and are never saved to external public databases.
+        <strong>Automatic Document &amp; Receipt AI Extraction:</strong>
+        When you upload a document or scan a bill/receipt for auto-fill, the file image or PDF is transmitted securely over HTTPS/TLS to our server and Gemini AI endpoints solely to extract travel fields (such as document title, holder name, document/reference number, or expiry date) or itemized receipt totals. The uploaded file is processed ephemerally in memory and discarded immediately after extraction.
       </li>
       <li>
-        <strong>Location (GPS / Geolocation):</strong> With your explicit permission, your device location is used to fetch relevant local Travel Intelligence—such as nearest emergency hospitals, local emergency hotlines, local language detection, local currency, and current weather. Your GPS coordinates are not tracked continuously in the background and are never sold.
+        <strong>Camera &amp; Document Scans (Signs, Menus, MRZ Passports &amp; Barcodes):</strong>
+        When you use Camera Translate, Bill/Receipt Checker, or Document/Passport MRZ &amp; Barcode Scanning, captured camera frames are processed either on-device or transmitted securely over HTTPS/TLS for optical character recognition (OCR), translation, or field extraction. Camera frames are discarded after processing unless you explicitly save a scanned document or receipt to your local on-device Documents Vault.
       </li>
       <li>
-        <strong>Local Storage &amp; Preferences:</strong> Your recent translation history, saved phrases, and travel preferences are stored locally on your device so you can access them offline. You can clear local data anytime from Settings.
+        <strong>Microphone &amp; Audio Data:</strong>
+        When you tap the microphone to translate spoken conversation or voice queries, audio is recorded temporarily and sent over encrypted HTTPS/TLS connections to our server and Gemini AI endpoints solely to transcribe and translate speech. Spoken audio recordings are processed ephemerally and are never stored permanently or sold.
+      </li>
+      <li>
+        <strong>Location (GPS / Geolocation):</strong>
+        With your explicit permission, your device location is used to fetch relevant local Travel Intelligence—such as nearest emergency hospitals, local emergency hotlines, local language detection, local currency, and current weather. Your GPS coordinates are not tracked continuously in the background and are never sold.
+      </li>
+      <li>
+        <strong>Local Storage &amp; Preferences:</strong>
+        Your recent translation history, saved phrases, local Documents Vault items, and travel preferences are stored locally on your device so you can access them offline. You can clear local data anytime from Settings.
       </li>
     </ul>
 
@@ -169,7 +186,8 @@
     <p>We use the information described above strictly to:</p>
     <ul>
       <li>Authenticate your optional SetuVani: AI Travel Guide user session via Google Sign-In / Firebase Auth.</li>
-      <li>Perform real-time voice, text, and camera translation and receipt checking.</li>
+      <li>Perform real-time voice, text, and camera translation, passport/barcode scanning, receipt checking, and document field extraction.</li>
+      <li>Store your chosen travel documents locally on your device (with optional AES-256-GCM encryption) for offline access.</li>
       <li>Display localized travel guidance, emergency hospital info, weather forecasts, and currency conversion.</li>
       <li>Protect service integrity, prevent abuse, and respond to user support or deletion requests.</li>
     </ul>
@@ -177,21 +195,21 @@
     <h2>5. Third-Party Service Providers</h2>
     <p>SetuVani: AI Travel Guide relies on trusted infrastructure providers under strict security and confidentiality obligations:</p>
     <ul>
-      <li><strong>Google Cloud &amp; Gemini AI:</strong> Used via secure server-side API calls for multimodal translation, speech transcription, OCR, and travel guidance.</li>
-      <li><strong>Firebase Authentication (Google):</strong> Used for optional user sign-in and account lifecycle management.</li>
+      <li><strong>Google Cloud &amp; Gemini AI:</strong> Used via secure server-side API calls for multimodal translation, speech transcription, camera OCR, document field extraction, and travel guidance.</li>
+      <li><strong>Firebase Authentication &amp; Google Drive API (Google):</strong> Used for optional user sign-in, account lifecycle management, and user-initiated read-only document import into the local Documents Vault.</li>
       <li><strong>Open-Meteo &amp; Frankfurter API:</strong> Used for public weather forecasts and European Central Bank currency exchange rates (no personal user identity is sent to these endpoints).</li>
     </ul>
 
     <h2>6. Data Retention &amp; Account Deletion</h2>
     <p>
-      Voice audio and camera images submitted for translation are processed ephemerally in memory and discarded immediately once the translation is returned (0-day retention).
+      Voice audio, camera frames, and document files submitted to the server for translation or AI field extraction are processed ephemerally in memory and discarded immediately once the response is returned (0-day server retention). Saved travel documents in your Documents Vault live locally on your device until you remove them or erase app data.
     </p>
     <p>
-      <strong>How to Delete Your Account &amp; Data:</strong> You can permanently delete your SetuVani: AI Travel Guide account and all associated data at any time:
+      <strong>How to Delete Your Account &amp; Data:</strong> You can permanently delete your SetuVani: AI Travel Guide account and all associated local data (including saved documents, translation history, and preferences) at any time:
     </p>
     <ol>
       <li>Open <strong>SetuVani: AI Travel Guide</strong>, go to <strong>Settings &rarr; Account</strong>, and select <strong>"Delete Account &amp; Erase All Data"</strong>; or</li>
-      <li>Submit a request on our <a href="./delete-account.html"><strong>Account &amp; Data Deletion Page</strong></a> or email <a href="mailto:pradeep.ingalagi@gmail.com">pradeep.ingalagi@gmail.com</a>.</li>
+      <li>Submit a request on our <a href="./delete-account.html"><strong>Account &amp; Data Deletion Page</strong></a> or email <a href="mailto:piappsupport@gmail.com">piappsupport@gmail.com</a>.</li>
     </ol>
 
     <h2>7. Children's Privacy</h2>
@@ -210,7 +228,7 @@
     </p>
     <p>
       For privacy questions, OAuth inquiries, or data requests, contact the developer:<br />
-      <strong>Developer Email:</strong> <a href="mailto:pradeep.ingalagi@gmail.com">pradeep.ingalagi@gmail.com</a>
+      <strong>Developer Email:</strong> <a href="mailto:piappsupport@gmail.com">piappsupport@gmail.com</a>
     </p>
 
     <div class="footer">

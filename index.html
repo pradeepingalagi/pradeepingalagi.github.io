@@ -231,8 +231,8 @@
           <p>Hold-to-speak and two-way live conversation translation across 100+ languages with natural text-to-speech playback for effortless communication with locals.</p>
         </div>
         <div class="card">
-          <h3>Camera &amp; Receipt OCR Translation</h3>
-          <p>Point your camera or upload photos of street signs, transit boards, restaurant menus, and receipts to translate text instantly and verify itemized bills.</p>
+          <h3>Camera Scans &amp; Document Vault</h3>
+          <p>Scan signs, menus, receipts, passports, and barcodes—or store travel PDFs locally on your device with optional AES-256-GCM PIN encryption.</p>
         </div>
         <div class="card">
           <h3>Local Travel Intelligence</h3>
@@ -260,10 +260,10 @@
           <strong>Optional Account Sign-In:</strong> SetuVani: AI Travel Guide uses Firebase Authentication to allow users to optionally sign in with Google.
         </p>
         <ul>
-          <li><strong>Requested Scopes Only:</strong> Only basic identity scopes (<code>openid</code>, <code>email</code>, and <code>profile</code>) are requested so the app can display your name, email address, and profile avatar in your account settings.</li>
-          <li><strong>No Sensitive Google Workspace Access:</strong> SetuVani: AI Travel Guide does <strong>not</strong> request access to Google Drive, Gmail, Google Calendar, or Contacts.</li>
-          <li><strong>Ephemeral Translation Processing:</strong> Audio recordings and camera images used for translation are processed in real time and are not sold or used for third-party advertising.</li>
-          <li><strong>Full User Control:</strong> You can erase your local history or permanently delete your account at any time inside the app or via our <a href="./delete-account.html">Account &amp; Data Deletion page</a>.</li>
+          <li><strong>Basic Sign-In Scopes:</strong> Standard Google Sign-In requests only basic identity scopes (<code>openid</code>, <code>email</code>, and <code>profile</code>) to display your name, email address, and profile avatar in your account settings.</li>
+          <li><strong>Optional Google Drive Import (<code>drive.readonly</code>):</strong> Only if you tap <em>"Import from Google Drive"</em> in the Documents Vault, the app requests read-only Drive access to let you import selected travel documents into your on-device encrypted vault. We never access Gmail, Google Calendar, or Contacts.</li>
+          <li><strong>Ephemeral AI Processing &amp; Local Vault:</strong> Audio, camera scans, and documents submitted for AI translation or field extraction are processed ephemerally over HTTPS/TLS and discarded after extraction. Saved documents stay locally on your device.</li>
+          <li><strong>Full User Control:</strong> You can erase your local history and saved documents or permanently delete your account at any time inside the app or via our <a href="./delete-account.html">Account &amp; Data Deletion page</a>.</li>
         </ul>
       </div>
     </section>
@@ -272,7 +272,7 @@
       <h2>Developer &amp; Support Contact</h2>
       <p style="color:#94a3b8; font-size:15px;">
         <strong>Application Name:</strong> SetuVani: AI Travel Guide<br />
-        <strong>Developer Support Email:</strong> <a href="mailto:pradeep.ingalagi@gmail.com">pradeep.ingalagi@gmail.com</a><br />
+        <strong>Developer Support Email:</strong> <a href="mailto:piappsupport@gmail.com">piappsupport@gmail.com</a><br />
         <strong>Privacy Policy:</strong> <a href="./privacy.html">Privacy Policy</a>
       </p>
     </section>
@@ -283,7 +283,7 @@
         <a href="./index.html">Home</a>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./delete-account.html">Delete Account</a>
-        <a href="mailto:pradeep.ingalagi@gmail.com">Contact Support</a>
+        <a href="mailto:piappsupport@gmail.com">Contact Support</a>
       </div>
     </footer>
   </main>
